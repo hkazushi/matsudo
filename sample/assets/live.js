@@ -359,7 +359,8 @@
     var table = $("table.member-table[data-area]"), counts = $$("[data-area-count]"), totals = $$("[data-member-total]");
     if (totals.length) {   // 本文の会員総数(「336社」など)
       SB.from("members").select("id", { count: "exact", head: true }).then(function (r) {
-        if (!r.error && r.count) totals.forEach(function (el) { el.textContent = r.count; });
+        // 見出しの文字分割(c.js)で要素が作り直されるので、読み込み後に探し直す
+        if (!r.error && r.count) $$("[data-member-total]").forEach(function (el) { el.textContent = r.count; });
       });
     }
     if (!table && !counts.length) return;
@@ -371,6 +372,7 @@
       $("tbody", table).innerHTML = r.data.map(rowHtml).join("");
       document.dispatchEvent(new Event("members:updated"));
     }
+    counts = $$("[data-area-count]");   // 待っている間に見出しの文字分割(c.js)で作り直されるため探し直す
     if (counts.length) {
       var n = {};
       r.data.forEach(function (m) { n[m.area] = (n[m.area] || 0) + 1; });
