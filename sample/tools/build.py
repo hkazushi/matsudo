@@ -23,7 +23,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))   # 
 OUT = os.path.join(ROOT, "sample")
 SITE = "sample"          # 公開URLのディレクトリ名
 OLD_SITES = ["sample2"]  # 旧URL。同じページへ転送する
-VER = "29"
+VER = "30"
 SUPABASE_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"
 
 # ---------------------------------------------------------------------------
@@ -237,7 +237,7 @@ def header(R, A, current):
       <div class="menu-groups">{"".join(groups)}</div>
       <div class="menu-foot">
         <div><p class="lbl d">Contact</p><a class="tel" href="tel:0473646904">047-364-6904</a></div>
-        <p>月〜金 9:00–17:00(土日・祝日休)<br>〒271-0064 千葉県松戸市上本郷3185</p>
+        <p>月〜金 9:00–16:30(土日・祝日休)<br>〒271-0064 千葉県松戸市上本郷3185</p>
       </div>
     </div>
   </div>
@@ -257,7 +257,7 @@ def contact_band(R, A):
     <div class="cta-tel" data-rv style="--d:.2s">
       <p class="lbl d">Telephone</p>
       <a class="tel" href="tel:0473646904">047-364-6904</a>
-      <p>月〜金 9:00–17:00(土日・祝日休)</p>
+      <p>月〜金 9:00–16:30(土日・祝日休)</p>
       <a class="lux d" href="{link('contact', R)}">お問い合わせ</a>
     </div>
   </div>
@@ -275,7 +275,7 @@ def footer(R, A):
     <div class="ft-brand" data-rv>
       <a href="{link('index', R)}"><img src="{A}assets/img/hatomark.png" alt="" width="40" height="47"><strong>宅建協会 松戸支部</strong><small>一般社団法人 千葉県宅地建物取引業協会</small></a>
     </div>
-    <p class="ft-addr" data-rv>〒271-0064 千葉県松戸市上本郷3185 ／ JR常磐線 北松戸駅 徒歩約8分<br><a class="tel" href="tel:0473646904">047-364-6904</a><br>FAX 047-363-3142 ／ 月〜金 9:00–17:00(土日・祝日休)</p>
+    <p class="ft-addr" data-rv>〒271-0064 千葉県松戸市上本郷3185 ／ JR常磐線 北松戸駅 徒歩約8分<br><a class="tel" href="tel:0473646904">047-364-6904</a><br>FAX 047-363-3142 ／ 月〜金 9:00–16:30(土日・祝日休)</p>
     <nav class="ft-nav" aria-label="フッターメニュー">{"".join(cols)}</nav>
     <p class="ft-word" aria-hidden="true">Takken Matsudo</p>
     <div class="ft-bottom">
@@ -758,7 +758,7 @@ def build_index(titles):
     <div class="cta-tel" data-rv style="--d:.2s">
       <p class="lbl d">Telephone</p>
       <a class="tel" href="tel:0473646904">047-364-6904</a>
-      <p>月〜金 9:00–17:00(土日・祝日休)</p>
+      <p>月〜金 9:00–16:30(土日・祝日休)</p>
       <a class="lux d" href="{link('consult', R)}">無料相談のご案内</a>
     </div>
     <div class="cta-times">

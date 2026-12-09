@@ -510,6 +510,15 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .member-table tr { transition: background 0.5s; }
 .member-table tbody tr:hover { background: var(--paper); }
 .member-table tr[hidden] { display: none; }
+.member-table.hide-hours th:nth-child(5), .member-table.hide-hours td:nth-child(5),
+.member-table.hide-business th:nth-child(6), .member-table.hide-business td:nth-child(6) { display: none; }
+
+/* 組織図(役員委員会分掌表) */
+.org-table { width: 100%; border-collapse: collapse; margin: 24px 0; border-top: 1px solid var(--ink); font-size: 14px; line-height: 1.9; }
+.org-table th, .org-table td { padding: 18px 16px 18px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.org-table thead th { font-family: var(--f-serif); font-weight: 400; font-size: 12px; letter-spacing: 0.12em; color: var(--mute); white-space: nowrap; }
+.org-table tbody th { font-family: var(--f-serif); font-weight: 400; letter-spacing: 0.08em; color: var(--ink); white-space: nowrap; }
+.org-table td { color: var(--ink-2); white-space: nowrap; }
 
 .news-list { border-top: 1px solid var(--ink); margin: 20px 0; }
 .news-list li a { display: grid; grid-template-columns: 120px auto 1fr; align-items: baseline; gap: 6px 18px; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none !important; color: var(--ink) !important; }
@@ -710,6 +719,13 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   .member-table tr { padding: 20px 0; border-bottom: 1px solid var(--line); }
   .member-table td { border: 0; padding: 2px 0; font-size: 12.5px; }
   .member-table td:empty { display: none; }
+  .org-table, .org-table tbody, .org-table tr, .org-table th, .org-table td { display: block; width: 100%; }
+  .org-table thead { display: none; }
+  .org-table tr { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .org-table th, .org-table td { border: 0; padding: 2px 0; white-space: normal; }
+  .org-table tbody th { font-size: 15px; padding-bottom: 8px; }
+  .org-table td { position: relative; min-height: 1.9em; padding-left: 9em; }
+  .org-table td::before { content: attr(data-label); position: absolute; left: 0; top: 0.35em; font-size: 10.5px; line-height: 1.6; color: var(--gold); letter-spacing: 0.08em; }
   .member-table td.mt-name { font-size: 15px; padding-bottom: 8px; }
   .member-table td:nth-child(n+2) { position: relative; padding-left: 6.5em; }
   .member-table td:nth-child(n+2)::before { position: absolute; left: 0; top: 0.4em; font-size: 10.5px; line-height: 1.6; color: var(--gold); letter-spacing: 0.08em; }
