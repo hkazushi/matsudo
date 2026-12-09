@@ -594,6 +594,10 @@ ul { list-style: none; }
 @media (max-width: 640px) {
   .info-table th, .info-table td { display: block; width: 100%; }
 }
+.org-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.org-table th, .org-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; white-space: nowrap; }
+.org-table thead th { background: var(--green-pale); color: var(--green-dark); }
+.org-table tbody th { color: var(--green-dark); font-weight: 700; }
 
 /* 地区の切り替え(チップ) */
 .area-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 20px; }

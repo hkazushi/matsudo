@@ -19,4 +19,6 @@ window.SITE_CONFIG = {
   // 先方の確認期間中だけ true。新デザインの会員エリアの鍵を、パスワードなしで開けるようにする
   // (事務局ログインは対象外)。本番のパスワードが決まったら false にする
   SKIP_PASSWORDS: true,
+  // 会員一覧(新デザイン)で表示する列。false にすると隠す(データと管理画面の入力欄は残る)
+  MEMBER_COLUMNS: { hours: false, business: false },
 };

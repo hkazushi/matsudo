@@ -104,6 +104,7 @@
   function passOk(input, hash) { return sha256("matsudo:" + input) === hash; }
 
   try { gates(); } catch (e) { if (window.console) console.error(e); }
+  memberColumns();
   window.liveRoom = openRoom;
   contactForm();
   if (SB) {
@@ -336,6 +337,15 @@
           (n.chip ? '<span class="chip ' + esc(n.color || "green") + '">' + esc(n.chip) + "</span>" : "") +
           '<span class="ttl">' + esc(n.title) + (n.body ? " — " + esc(n.body) : "") + "</span></a></li>";
       }).join("");
+    });
+  }
+
+  /* ---- 会員名簿: 表示しない列(config.js の MEMBER_COLUMNS。データは残す) ---- */
+  function memberColumns() {
+    var c = CFG.MEMBER_COLUMNS || {};
+    $$("table.member-table").forEach(function (t) {
+      t.classList.toggle("hide-hours", c.hours === false);
+      t.classList.toggle("hide-business", c.business === false);
     });
   }
 
