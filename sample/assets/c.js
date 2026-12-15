@@ -113,7 +113,7 @@
       if (a.target === "_blank" || a.hasAttribute("download")) return;
       var href = a.getAttribute("href");
       if (!href || href.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(href)) return;
-      var url = new URL(a.href, location.href);
+      var url = new URL(href, document.baseURI);   // a.href は SVG 内のリンク(エリアマップ)だと文字列にならない
       if (url.origin !== location.origin) return;
       if (url.pathname === location.pathname && url.hash) return;
       if (/\.(pdf|xlsx?|docx?|zip)$/i.test(url.pathname)) return;
