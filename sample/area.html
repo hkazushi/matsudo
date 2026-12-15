@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@200;300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
-<link rel="stylesheet" href="assets/c.css?v=31">
+<link rel="stylesheet" href="assets/c.css?v=32">
 <script>
   // 演出の初期状態を描画前に決める(読み込み後に隠すとチラつくため)
   (function () {
@@ -74,6 +74,36 @@
 <div class="wrap"><div class="pg"><aside class="pg-toc" aria-label="このページの目次"><div class="pg-toc-in"><p class="lbl bx">Contents</p><ol><li class="bx"><a href="#s01"><span>01</span>お住まいの<wbr>地域から<wbr>探す</a></li><li class="bx"><a href="#s02"><span>02</span>物件を<wbr>お探しの<wbr>方<wbr>へ</a></li></ol></div></aside><div class="pg-body"><section class="blk" id="s01"><p class="blk-num bx" data-n="01" data-rv>01</p>
       <h2 class="split bx">お住まいの<wbr>地域から<wbr>探す</h2>
       <p class="bx">宅建協会松戸支部の<wbr>会員 <span data-member-total>330</span>社を、<wbr>5つの<wbr>地区ごとに<wbr>ご紹介しています。<wbr>地区を<wbr>選ぶと、<wbr>その<wbr>地域の<wbr>不動産会社一覧が<wbr>表示されます。</p>
+      <div class="amap"><svg viewBox="0 0 1000 1000" role="group" aria-label="松戸支部 5地区のエリアマップ(略図)">
+      <a class="amap-a amap-kogane" href="area-kogane.html" aria-label="小金・新松戸地区の会員一覧へ"><path d="M20 20H700V290H20Z"/></a>
+      <a class="amap-a amap-kitamatsudo" href="area-kitamatsudo.html" aria-label="北松戸・馬橋地区の会員一覧へ"><path d="M20 302H540V440H222V600H20Z"/></a>
+      <a class="amap-a amap-tokiwadaira" href="area-tokiwadaira.html" aria-label="常盤平・五香地区の会員一覧へ"><path d="M552 302H980V740H712V440H552Z"/></a>
+      <a class="amap-a amap-keisei" href="area-keisei.html" aria-label="京成松戸地区の会員一覧へ"><path d="M234 452H700V740H234Z"/></a>
+      <a class="amap-a amap-matsudo" href="area-matsudo.html" aria-label="松戸・矢切地区の会員一覧へ"><path d="M20 612H222V752H700V980H20Z"/></a>
+      <path class="amap-l amap-jr-j" d="M300 0L250 75L150 180L80 360V550L110 700L0 800"/><path class="amap-l amap-jr-m" d="M0 130L150 180L225 236Q240 248 260 248H520Q546 248 546 274V470Q546 500 590 545L690 660Q706 680 706 704V1000"/><path class="amap-l amap-ks" d="M110 700L300 650L490 600L590 545L760 500L900 440L1000 400"/><path class="amap-l amap-hk" d="M0 915L110 900L360 1000"/><g class="amap-s"><circle cx="250" cy="75" r="10"/><text x="276" y="82">北小金</text></g>
+      <g class="amap-s"><circle cx="150" cy="180" r="10"/><text x="178" y="180">新松戸</text></g>
+      <g class="amap-s"><circle cx="80" cy="450" r="10"/><text x="106" y="460">馬橋</text></g>
+      <g class="amap-s"><circle cx="80" cy="550" r="10"/><text x="106" y="560">北松戸</text></g>
+      <g class="amap-s"><circle cx="110" cy="700" r="10"/><text x="124" y="744">松戸</text></g>
+      <g class="amap-s amap-mid"><circle cx="300" cy="650" r="10"/><text x="300" y="696">上本郷</text></g>
+      <g class="amap-s amap-mid amap-minor"><circle cx="395" cy="625" r="10"/><text x="386" y="672">松戸新田</text></g>
+      <g class="amap-s amap-mid"><circle cx="490" cy="600" r="10"/><text x="502" y="646">みのり台</text></g>
+      <g class="amap-s"><circle cx="590" cy="545" r="10"/><text x="572" y="502">新八柱</text></g>
+      <g class="amap-s amap-mid"><circle cx="760" cy="500" r="10"/><text x="760" y="546">常盤平</text></g>
+      <g class="amap-s amap-mid"><circle cx="900" cy="440" r="10"/><text x="900" y="486">五香</text></g>
+      <g class="amap-s"><circle cx="110" cy="900" r="10"/><text x="134" y="894">矢切</text></g>
+      <text class="amap-n" x="340" y="150">小金・新松戸地区</text>
+      <text class="amap-n" x="140" y="383">北松戸・馬橋地区</text>
+      <text class="amap-n" x="586" y="372">常盤平・五香地区</text>
+      <text class="amap-n" x="262" y="524">京成松戸地区</text>
+      <text class="amap-n" x="262" y="876">松戸・矢切地区</text>
+      <g class="amap-k"><path class="amap-l amap-jr-j" d="M752 800h40"/><text x="806" y="809">JR常磐線</text></g>
+      <g class="amap-k"><path class="amap-l amap-jr-m" d="M752 850h40"/><text x="806" y="859">JR武蔵野線</text></g>
+      <g class="amap-k"><path class="amap-l amap-ks" d="M752 900h40"/><text x="806" y="909">京成松戸線</text></g>
+      <g class="amap-k"><path class="amap-l amap-hk" d="M752 950h40"/><text x="806" y="959">北総線</text></g>
+      </svg>
+      <p class="note bx">※地図の<wbr>地区を<wbr>押すと、<wbr>その<wbr>地区の<wbr>会員一覧が<wbr>開きます。<wbr>位置関係を<wbr>おおまかに<wbr>示した<wbr>略図です。</p>
+      </div>
       <div class="area-grid" style="margin-top:24px;"><a href="area-matsudo.html" class="area-card"><div class="pin"></div><h3 class="bx">松戸・矢切地区</h3><p class="bx">松戸駅・矢切駅 周辺<br><strong><span data-area-count="matsudo">99</span>社</strong></p></a>
         <a href="area-kitamatsudo.html" class="area-card"><div class="pin"></div><h3 class="bx">北松戸・馬橋地区</h3><p class="bx">北松戸駅・馬橋駅 周辺<br><strong><span data-area-count="kitamatsudo">65</span>社</strong></p></a>
         <a href="area-kogane.html" class="area-card"><div class="pin"></div><h3 class="bx">小金・新松戸地区</h3><p class="bx">北小金駅・新松戸駅 周辺<br><strong><span data-area-count="kogane">76</span>社</strong></p></a>
@@ -115,11 +145,11 @@
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../assets/config.js?v=31"></script>
-<script src="assets/live.js?v=31"></script>
+<script src="../assets/config.js?v=32"></script>
+<script src="assets/live.js?v=32"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/c.js?v=31"></script>
+<script src="assets/c.js?v=32"></script>
 </body>
 </html>
