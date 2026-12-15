@@ -480,34 +480,72 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .blk .card a.link::after { content: ""; width: 28px; height: 1px; background: var(--gold); transition: width 0.6s var(--ease); }
 .blk .card a.link:hover::after { width: 42px; }
 
-/* 地区の略図(area.html)。文字は SVG の座標で大きさを決めるので、スマホでは大きめに指定する */
-.amap { max-width: 720px; margin: 30px auto 0; }
+/* エリアマップ(area.html)。市の形・線路は notes/area-map のスクリプトで作った SVG。
+   文字の大きさは SVG の座標(横1000)で決まるので、スマホでは大きめに指定する */
+.amap { --amap-bg: var(--ivory); max-width: 860px; margin: 26px auto 0; }
 .amap svg { display: block; width: 100%; height: auto; }
-.amap-a path { stroke: none; transition: filter 0.3s; }
-.amap-a:hover path, .amap-a:focus-visible path { filter: brightness(0.93); }
+.amap-sh { fill: #1A1C1A; opacity: 0.1; }
+.amap-a path { stroke: var(--amap-bg); stroke-width: 5; stroke-linejoin: round; transition: opacity 0.35s, filter 0.35s; }
 .amap-a:focus { outline: none; }
-.amap-a:focus-visible path { stroke: #1A1C1A; stroke-width: 4; }
-.amap-kogane { fill: #E9D6C1; }
-.amap-kitamatsudo { fill: #CFDDE4; }
-.amap-tokiwadaira { fill: #D5E0C6; }
-.amap-keisei { fill: #EBD2CC; }
-.amap-matsudo { fill: #EEE0B4; }
-.amap-l { fill: none; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
-.amap-jr-j { stroke: #3F7F6C; }
-.amap-jr-m { stroke: #B8692E; }
-.amap-ks { stroke: #4A6796; }
-.amap-hk { stroke: #8A7AA5; }
-.amap-s, .amap-n { pointer-events: none; }
-.amap-s circle { fill: #fff; stroke: #1A1C1A; stroke-width: 4; }
-.amap-s text, .amap-k text { font-size: 25px; fill: #3A3D39; }
-.amap-mid text { text-anchor: middle; }
-.amap-n { font-size: 37px; font-weight: 600; fill: #1A1C1A; }
-.amap .note { margin-top: 12px; }
-@media (max-width: 640px) {
-  .amap-s text, .amap-k text { font-size: 33px; }
-  .amap-n { font-size: 42px; }
-  .amap-minor { display: none; }
+.amap-a:focus-visible path { stroke: #1A1C1A; }
+.amap-kogane { fill: #E6CDB2; }
+.amap-kitamatsudo { fill: #C1D4DD; }
+.amap-tokiwadaira { fill: #C9D9B5; }
+.amap-keisei { fill: #E8C8C2; }
+.amap-matsudo { fill: #ECDCA8; }
+.amap-rv { fill: none; stroke: #BDD5DE; stroke-width: 17; stroke-linejoin: round; }
+.amap-l, .amap-k path { fill: none; stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
+.amap-jr-j { stroke: #2F7A64; }
+.amap-jr-m { stroke: #B8602A; }
+.amap-ks { stroke: #3F5F96; }
+.amap-hk { stroke: #7F6BA3; }
+.amap-rt, .amap-tb { stroke: #8F8B80; }
+.amap-l.amap-rt, .amap-l.amap-tb, .amap-k .amap-rt { stroke-width: 3; }
+.amap-l, .amap-s, .amap-n, .amap-o, .amap-x, .amap-k { pointer-events: none; }
+.amap svg text { font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif; font-size: 17px; fill: #33362F; paint-order: stroke; stroke: rgba(255, 255, 255, 0.72); stroke-width: 4px; stroke-linejoin: round; }
+.amap-s circle { fill: #fff; stroke: #1A1C1A; stroke-width: 3; }
+.amap svg .amap-e { text-anchor: end; }
+.amap svg .amap-m, .amap svg .amap-n text { text-anchor: middle; }
+.amap svg .amap-n text { font-size: 28px; font-weight: 700; fill: #1A1C1A; stroke-width: 5px; }
+.amap svg .amap-n .amap-c { font-size: 23px; font-weight: 500; }
+.amap-o path { fill: #A3322B; stroke: #fff; stroke-width: 2; }
+.amap-o circle { fill: #fff; }
+.amap svg .amap-o text { font-weight: 700; fill: #A3322B; }
+.amap svg .amap-x text { font-size: 18px; letter-spacing: 0.2em; fill: #8D8A81; stroke: none; text-anchor: middle; }
+.amap svg .amap-x .amap-w { font-size: 14px; fill: #5D8492; }
+.amap svg .amap-k text { stroke: none; }
+.amap .note { margin-top: 10px; }
+/* 地図と下の一覧を連動させる(片方に触れると、もう片方も反応する) */
+@media (hover: hover) {
+  .amap svg:has(.amap-a:hover) .amap-a:not(:hover) path { opacity: 0.4; }
+  .amap-a:hover path { filter: saturate(1.35) brightness(0.96); }
+  .amap:has(+ .area-grid a[href="area-kogane.html"]:hover) .amap-a:not(.amap-kogane) path { opacity: 0.4; }
+  .amap:has(.amap-kogane.amap-a:hover) + .area-grid a[href="area-kogane.html"] { background: var(--paper); }
+  .amap:has(+ .area-grid a[href="area-kitamatsudo.html"]:hover) .amap-a:not(.amap-kitamatsudo) path { opacity: 0.4; }
+  .amap:has(.amap-kitamatsudo.amap-a:hover) + .area-grid a[href="area-kitamatsudo.html"] { background: var(--paper); }
+  .amap:has(+ .area-grid a[href="area-tokiwadaira.html"]:hover) .amap-a:not(.amap-tokiwadaira) path { opacity: 0.4; }
+  .amap:has(.amap-tokiwadaira.amap-a:hover) + .area-grid a[href="area-tokiwadaira.html"] { background: var(--paper); }
+  .amap:has(+ .area-grid a[href="area-keisei.html"]:hover) .amap-a:not(.amap-keisei) path { opacity: 0.4; }
+  .amap:has(.amap-keisei.amap-a:hover) + .area-grid a[href="area-keisei.html"] { background: var(--paper); }
+  .amap:has(+ .area-grid a[href="area-matsudo.html"]:hover) .amap-a:not(.amap-matsudo) path { opacity: 0.4; }
+  .amap:has(.amap-matsudo.amap-a:hover) + .area-grid a[href="area-matsudo.html"] { background: var(--paper); }
 }
+@media (max-width: 640px) {
+  .amap { margin-inline: -14px; }
+  .amap .note { margin-inline: 14px; }
+  .amap svg text { font-size: 26px; stroke-width: 6px; }
+  .amap svg .amap-n text { font-size: 33px; stroke-width: 8px; }
+  .amap svg .amap-n .amap-c { font-size: 28px; }
+  .amap svg .amap-x text { font-size: 22px; }
+  .amap svg .amap-x .amap-w { font-size: 19px; }
+  .amap svg .amap-k text { font-size: 23px; }
+  .amap-s circle { r: 9px; }
+  .amap-n-tokiwadaira { transform: translate(-3px, 15px); }
+  .amap-minor, .amap-long { display: none; }
+}
+/* 線路が端から引かれていく(見えたときに1回) */
+.anim .blk .amap-l { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.anim .blk.in .amap-l { stroke-dashoffset: 0; transition: stroke-dashoffset 2.6s var(--ease-io) 0.5s; }
 .blk .area-grid { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 30px !important; border-top: 1px solid var(--ink); }
 .area-card { position: relative; display: block; padding: 28px 90px 28px 0; border-bottom: 1px solid var(--line); transition: background 0.6s, padding 0.8s var(--ease); }
 .area-card:nth-child(even) { padding-left: 26px; border-left: 1px solid var(--line); }
