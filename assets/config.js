@@ -8,9 +8,9 @@
    ============================================================ */
 window.SITE_CONFIG = {
   // Supabase → プロジェクト設定 → API の「Project URL」
-  SUPABASE_URL: "https://kipvhvkjjvpzwpmeipqn.supabase.co",
+  SUPABASE_URL: "https://xfoxebozvqdbcsmjdviw.supabase.co",
   // 公開可能キー(publishable/anon)。サイトに掲載してよい種類のキー
-  SUPABASE_ANON_KEY: "sb_publishable_D6Uu_fpfIY_ACKXLp-WhbA_96Mf76Jq",
+  SUPABASE_ANON_KEY: "sb_publishable_cpZj3ijYxh_aW9kcM6r0FQ_EwPJU-NB",
   // Google Apps Script をウェブアプリとしてデプロイしたURL(gas/form-issuer.gs)
   // デプロイ先アカウント: takken.matsudo.official@gmail.com (松戸支部)
   GAS_FORM_URL: "https://script.google.com/macros/s/AKfycbwH3yFgFFMcnCvcsuBFakGUYuTt6sLgLPhT5KFd4tJqmVmTwK00DbF0ArCPwNcC_pro/exec",
