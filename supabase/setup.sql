@@ -92,6 +92,14 @@ drop policy if exists "events_write" on public.events;
 create policy "events_read"  on public.events for select using (true);
 create policy "events_write" on public.events for all to authenticated using (true) with check (true);
 
+-- 7) API から表を使う許可(どの行を扱えるかは上のポリシーで決まる)
+--    新しいプロジェクトは「Grant API access to new tables automatically」がオフだと、これが無いと読めない
+grant usage on schema public to anon, authenticated;
+grant select on public.members, public.events, public.room_links to anon, authenticated;
+grant insert on public.room_links to anon, authenticated;
+grant update, delete on public.room_links to authenticated;
+grant insert, update, delete on public.members, public.events to authenticated;
+
 -- 完了。次にダッシュボードの Authentication → Users → Add user で
 -- 事務局用ログイン(メール+パスワード)を1件作成してください。
 
