@@ -53,7 +53,7 @@ drop policy if exists "links_update" on public.room_links;
 create policy "links_update" on public.room_links for update to authenticated using (true);
 
 -- 5) 会員名簿(エリアページの会員一覧)。閲覧は誰でも、編集は事務局のみ
---    初回のデータは supabase/members_seed.sql で投入する
+--    データはこのリポジトリに置かない。追加・変更は事務局の管理ページで行う
 create table if not exists public.members (
   id bigint generated always as identity primary key,
   area text not null,                 -- matsudo / kitamatsudo / kogane / keisei / tokiwadaira
