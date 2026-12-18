@@ -638,7 +638,7 @@
     });
 
     // ---- 05 お知らせ・宅建ニュース(site/news.json を書き換える) ----
-    var NEWS = "site/news.json", newsData = null;
+    var NEWS = "site/news.json", newsData = null, nEdit = null;   // nEdit: 編集中の記事 { kind, i }
     async function loadNews() {
       newsData = null;
       el("n-add").disabled = true;
@@ -656,7 +656,7 @@
         var ul = el("n-list-" + kind), arr = newsData[kind];
         ul.innerHTML = arr.length ? arr.map(function (n, i) {
           return '<li><span class="f-type">' + esc(n.date) + "</span><div>" + (n.chip ? "【" + esc(n.chip) + "】" : "") + esc(n.title) +
-            (n.body ? '<span class="f-meta">' + esc(n.body) + "</span>" : "") + '</div><button class="dl del" type="button" data-n="' + kind + ":" + i + '">削除</button></li>';
+            (n.body ? '<span class="f-meta">' + esc(n.body) + "</span>" : "") + '</div><button class="dl" type="button" data-ne="' + kind + ":" + i + '">編集</button><button class="dl del" type="button" data-n="' + kind + ":" + i + '">削除</button></li>';
         }).join("") : '<li class="note">記事はありません。</li>';
       });
       $$("[data-n]", root).forEach(function (b) {
@@ -664,9 +664,36 @@
           var p = b.getAttribute("data-n").split(":"), n = newsData[p[0]][+p[1]];
           if (!confirm("「" + n.title + "」を削除します。よろしいですか?")) return;
           newsData[p[0]].splice(+p[1], 1);
+          resetNewsForm();
           await saveNews("削除しました。");
         });
       });
+      $$("[data-ne]", root).forEach(function (b) {
+        b.addEventListener("click", function () {
+          var p = b.getAttribute("data-ne").split(":"), n = newsData[p[0]][+p[1]];
+          resetNewsForm();
+          nEdit = { kind: p[0], i: +p[1] };
+          el("n-kind").value = p[0]; el("n-kind").disabled = true;
+          el("n-cat-row").hidden = p[0] !== "oshirase";
+          var cat = n.chip ? n.chip + "|" + (n.color || "green") : "";
+          if (cat && !$$("#n-cat option").some(function (o) { return o.value === cat; })) {   // 一覧に無い分類(古い記事)は、そのまま残せるよう足す
+            var o = document.createElement("option"); o.value = cat; o.textContent = n.chip; o.setAttribute("data-tmp", ""); el("n-cat").appendChild(o);
+          }
+          el("n-cat").value = cat;
+          el("n-date").value = n.date || ""; el("n-title").value = n.title || ""; el("n-body").value = n.body || "";
+          el("n-add").textContent = "変更を保存"; el("n-cancel").hidden = false;
+          status("n-status", "「" + n.title + "」を編集中です。直して「変更を保存」を押してください。");
+          el("n-title").scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+    }
+    function resetNewsForm() {
+      nEdit = null;
+      el("n-kind").disabled = false;
+      $$("#n-cat option[data-tmp]").forEach(function (o) { o.remove(); });
+      el("n-cat").value = ""; el("n-date").value = dot(new Date()); el("n-title").value = ""; el("n-body").value = "";
+      el("n-add").textContent = "追加して公開"; el("n-cancel").hidden = true;
+      el("n-cat-row").hidden = el("n-kind").value !== "oshirase";
     }
     async function saveNews(msg) {
       if (!(await alive("n-status"))) return;
@@ -684,10 +711,15 @@
       var body = el("n-body").value.trim();
       if (body) entry.body = body;
       if (kind === "oshirase" && el("n-cat").value) { var c = el("n-cat").value.split("|"); entry.chip = c[0]; entry.color = c[1]; }
-      newsData[kind].unshift(entry);
-      await saveNews("追加しました。");
-      el("n-title").value = ""; el("n-body").value = "";
+      if (nEdit) {
+        if (!el("n-date").value.trim()) { status("n-status", "日付を入力してください。", true); return; }
+        newsData[nEdit.kind][nEdit.i] = entry;   // 並び順はそのまま
+      } else newsData[kind].unshift(entry);
+      var msg = nEdit ? "変更しました。" : "追加しました。";
+      resetNewsForm();
+      await saveNews(msg);
     });
+    el("n-cancel").addEventListener("click", function () { resetNewsForm(); status("n-status", ""); });
 
     refresh();
   }
