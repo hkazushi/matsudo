@@ -23,7 +23,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))   # 
 OUT = os.path.join(ROOT, "sample")
 SITE = "sample"          # 公開URLのディレクトリ名
 OLD_SITES = ["sample2"]  # 旧URL。同じページへ転送する
-VER = "34"
+VER = "35"
 SUPABASE_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"
 
 # ---------------------------------------------------------------------------
@@ -595,7 +595,7 @@ def admin_body():
         + fld("分類", f'<select id="n-cat">{cats}</select>', rid="n-cat-row")
         + fld(f"タイトル{req}", '<input id="n-title" type="text" placeholder="例)事務局臨時休業のお知らせ">')
         + fld("本文", '<textarea id="n-body" rows="3" placeholder="お知らせページで、タイトルの後ろに表示されます"></textarea>')
-        + '<div class="act"><button id="n-add" class="lux" type="button">追加して公開</button></div>'
+        + '<div class="act"><button id="n-add" class="lux" type="button">追加して公開</button><button id="n-cancel" class="dl" type="button" hidden>編集をやめる</button></div>'
         + '<p id="n-status" class="adm-msg" role="status"></p>'
         + '<h3>支部からのお知らせ</h3><ul id="n-list-oshirase" class="file-list"></ul><h3>宅建ニュース</h3><ul id="n-list-takken" class="file-list"></ul>',
     ]
